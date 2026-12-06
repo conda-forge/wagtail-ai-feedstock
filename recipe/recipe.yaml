@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: wagtail-ai
+  version: "3.1.1"
+  python_min: "3.11"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/wagtail_ai-${{ version }}.tar.gz
+  sha256: 00154266beb4434d8173a648b1b0fcdecf57df47b2262fece1bb406d27977551
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - flit-core >=3.2,<4
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - django >=4.2
+    - wagtail >=7.1
+    - django-ai-core
+    - llm >=0.12
+
+tests:
+  - python:
+      imports:
+        - wagtail_ai
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  summary: Get a hand writing your content with AI super powers!
+  description: |
+    Wagtail AI integrates Wagtail with AI language models to help you create and improve your content with AI assistance.
+  license: MIT
+  license_file: LICENSE
+  homepage: https://wagtail.org/ai/wagtail-ai/
+  repository: https://github.com/marp-team/marp-cli
+
+extra:
+  recipe-maintainers:
+    - rxm7706
